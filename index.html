@@ -90,8 +90,11 @@ a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 
 /* ================= ПЕРШИЙ ЕКРАН (основа monolith-hero) ================= */
-.stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night)}
-.bg{position:absolute;inset:0;background:url(media/nich-dim.webp) 46% 50%/cover no-repeat;will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}
+.hero-scroll{position:relative;height:300vh;height:300svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night)}
+.chap-prog{position:absolute;left:calc(14*var(--t));top:calc(50% + 52*var(--t));width:calc(70*var(--t));height:2px;background:rgba(255,255,255,.14)}
+.chap-prog i{display:block;height:100%;width:0;background:var(--amber)}
+.bg{position:absolute;inset:0;background:url(media/poster-sadyba.webp) 46% 50%/cover no-repeat}
 .bg video{position:absolute;left:50%;top:50%;display:block;width:max(100%, 177.78svh);height:max(100%, 56.25vw);
   transform:translate(-50%,-50%);object-fit:cover;opacity:0;transition:opacity .9s ease}
 .bg video.on{opacity:1}
@@ -163,7 +166,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .cta-in{position:relative;display:flex;align-items:center}
 .cta .ico{width:calc(13*var(--t));height:calc(13*var(--t));fill:none;stroke:#f2f6ff;stroke-width:1.5;flex:none}
 .cta .t{margin-left:calc(8*var(--t));color:#fff}
-.vidnote{position:absolute;right:calc(26*var(--t));bottom:calc(58*var(--t));max-width:330px;margin:0;font-size:16px;line-height:1.4;color:rgba(224,232,245,.5);text-align:right}
 
 .dock{position:absolute;left:0;right:0;bottom:0;height:calc(47*var(--t));--nudge:calc(1.6*var(--t))}
 .dock .rule{position:absolute;left:0;right:0;top:0;height:var(--hair);background:var(--line)}
@@ -203,7 +205,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .anim .index .on::before{animation:markIn .42s var(--e-soft) .64s both}
 .anim .blurb{animation:settle .72s var(--e-soft) .7s both}
 .anim .cta{animation:settle .62s var(--e-soft) .86s both}
-.anim .vidnote{animation:fadeIn .6s linear 1.2s both}
 .anim .dock .rule{transform-origin:left center;animation:drawX .52s var(--e-line) .92s both}
 .anim .dock .div{transform-origin:center top;animation:drawY .36s var(--e-line) 1.06s both}
 .anim .d-tel{animation:settle .52s var(--e-soft) .96s both}
@@ -250,6 +251,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .masthead{right:calc(6*var(--t));top:calc(10*var(--t))}
   .index{top:calc(70*var(--t));left:calc(18*var(--t));transform:none}
   .index li{height:calc(30*var(--t))}
+  .chap-prog{top:calc(70*var(--t) + 96*var(--t));left:calc(18*var(--t))}
   .index a{color:rgba(232,238,250,.55);padding:calc(9*var(--t)) 0}
   .hero{bottom:calc(64*var(--t));padding-inline:calc(16*var(--t))}
   .headline{font-size:calc(29*var(--t));text-wrap:balance}
@@ -260,7 +262,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
   .anim .headline{animation:settle .8s var(--e-mask) .42s both}
   .hero .headline{transition:opacity .4s ease}
   .swapping .headline{opacity:0}
-  .vidnote{display:none}
   .dock .d-down{display:none}
   .blurb br{display:none}
   .stage .lbl,.index a{font-size:13px}
@@ -414,7 +415,7 @@ a.ph:hover img,.ph.zoom:hover img{transform:scale(1.03)}
 .opt:hover{border-color:var(--cream);background:rgba(255,255,255,.07)}
 .opt[aria-pressed="true"]{border-color:var(--cream);background:rgba(232,209,203,.12)}
 .opt svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--cream);stroke-width:1.4}
-.opt small{display:block;color:var(--muted);font-size:14px}
+.opt small{display:block;color:var(--muted);font-size:16px;line-height:1.4}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .cnt{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 8px 0 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)}
 .cnt span{color:#fff}
@@ -521,13 +522,12 @@ footer a:hover{border-color:var(--cream)}
 <body>
 <a class="skip" href="#chan">Перейти до змісту</a>
 
-<header class="stage" id="top">
+<div class="hero-scroll" id="top">
+<header class="stage">
   <div class="bg" role="img" aria-label="Будинок садиби Гуцул_чан уночі зі світлими вікнами, позаду гори й туман над Раховом">
     <video class="on" data-chapter="sadyba" src="media/sadyba.mp4" poster="media/poster-sadyba.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <video data-chapter="chan" data-src="media/chan.mp4" poster="media/nich-chan.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <video data-chapter="vyd" data-src="media/vyd.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <video data-chapter="hospodar" data-src="media/hospodar.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-    <video data-chapter="doroha" data-src="media/doroha.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
   </div>
 
   <div class="frame">
@@ -565,9 +565,8 @@ footer a:hover{border-color:var(--cream)}
       <li class="on"><a href="#sadyba" aria-current="true"><span class="t">Садиба</span></a></li>
       <li><a href="#chan-scene"><span class="t">Чан</span></a></li>
       <li><a href="#vyd-scene"><span class="t">Вид</span></a></li>
-      <li><a href="#hospodar-scene"><span class="t">Господар</span></a></li>
-      <li><a href="#doroha-scene"><span class="t">Дорога</span></a></li>
     </ul>
+    <div class="chap-prog" aria-hidden="true"><i></i></div>
 
     <div class="hero">
       <h1 class="headline"><span class="hrow"><span class="hrise">Чан на горі </span></span><span class="hrow"><span class="hrise">над Раховом</span></span></h1>
@@ -582,7 +581,6 @@ footer a:hover{border-color:var(--cream)}
       </a>
     </div>
 
-    <div class="vidnote">Нічні ролики зроблені з ваших фото для прототипу. У робочій версії тут можуть бути ваші власні відео.</div>
 
     <div class="dock">
       <span class="rule"></span><span class="div div-l"></span><span class="div div-r"></span>
@@ -590,7 +588,7 @@ footer a:hover{border-color:var(--cream)}
         <svg class="ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1h2.4l1.2 3-1.6 1c.8 1.6 2 2.8 3.6 3.6l1-1.6 3 1.2V11c0 1.1-.9 2-2 2C5.9 13 1 8.1 1 3c0-1.1.9-2 2-2Z"/></svg>
         <span class="t">097 452 94 93</span>
       </a>
-      <a class="d-down lbl" href="#chan">
+      <a class="d-down lbl" href="#chan-scene" data-next-chapter>
         <svg class="ico" viewBox="0 0 5 7" aria-hidden="true"><path d="M0 0 H5 L2.5 3 Z"/><path d="M0 4 H5 L2.5 7 Z"/></svg>
         <span class="t">Гортайте вниз</span>
       </a>
@@ -601,13 +599,14 @@ footer a:hover{border-color:var(--cream)}
     </div>
   </div>
 </header>
+</div>
 
 <main>
 <section class="bar" aria-label="Швидкий вибір дат">
   <div class="wrap">
     <form class="bar-form" id="barForm" novalidate>
       <div class="seg" role="group" aria-label="Що плануєте">
-        <button type="button" data-what="zhyty" aria-pressed="true">Жити</button>
+        <button type="button" data-what="zhyty" aria-pressed="true">Проживання</button>
         <button type="button" data-what="chan" aria-pressed="false">Тільки чан</button>
       </div>
       <div class="fld"><label for="bIn"><span class="only-live">Заїзд</span><span class="only-chan" hidden>Дата чану</span></label><input id="bIn" type="date"></div>
@@ -650,7 +649,7 @@ footer a:hover{border-color:var(--cream)}
           <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9.5 C2 13.5 5 16 9 16 S16 13.5 16 9.5 H2 Z M5 2 C4 3.5 6 4.5 5 6 M9 2 C8 3.5 10 4.5 9 6 M13 2 C12 3.5 14 4.5 13 6"/></svg>
           Забронювати чан
         </a>
-        <a class="btn btn--ghost" href="#bron">Чан і проживання</a>
+        <a class="btn btn--ghost" href="#bron">Проживання з чаном</a>
       </div>
     </div>
   </div>
@@ -770,8 +769,8 @@ footer a:hover{border-color:var(--cream)}
         <div class="qstep on" data-step="0">
           <h3>Що плануєте?</h3>
           <div class="opts">
-            <button class="opt" type="button" data-what="zhyty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 L12 3 L22 11 M5 9 V21 H19 V9 M10 21 V15 H14 V21"/></svg><span>Жити в садибі<small>Кімната чи весь будинок</small></span></button>
-            <button class="opt" type="button" data-what="chan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C2 17 6 20 12 20 S22 17 22 12 H2 Z M7 3 C6 5 8 6 7 8 M12 3 C11 5 13 6 12 8 M17 3 C16 5 18 6 17 8"/></svg><span>Тільки чан<small>Гості радять дві години</small></span></button>
+            <button class="opt" type="button" data-what="zhyty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 L12 3 L22 11 M5 9 V21 H19 V9 M10 21 V15 H14 V21"/></svg><span>Проживання в садибі<small>Кімната чи весь будинок, чан можна додати</small></span></button>
+            <button class="opt" type="button" data-what="chan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 C2 17 6 20 12 20 S22 17 22 12 H2 Z M7 3 C6 5 8 6 7 8 M12 3 C11 5 13 6 12 8 M17 3 C16 5 18 6 17 8"/></svg><span>Тільки чан<small>На один вечір, гості радять дві години</small></span></button>
             <button class="opt" type="button" data-what="spytaty"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5 C9.5 7.5 14.5 7.5 14.5 10 C14.5 12 12 12 12 14 M12 17 V17.5"/></svg><span>Ще не знаю<small>Спитати Дмитра</small></span></button>
           </div>
         </div>
@@ -849,7 +848,7 @@ footer a:hover{border-color:var(--cream)}
     <div><b>Гуцул_чан</b><p>Садиба з чаном на горі над Раховом.</p><p>Рахів, вулиця Миру, 262, Закарпатська область</p></div>
     <div><b>Зв'язок</b><p><a href="tel:+380974529493">+380 97 452 94 93</a></p><p><a href="viber://chat?number=%2B380974529493" data-viber>Viber</a></p><p><a href="https://www.instagram.com/hutsul_chan/" target="_blank" rel="noopener noreferrer">Instagram @hutsul_chan</a></p></div>
     <div><b>Розділи</b><p><a href="#chan">Чан</a> · <a href="#dim">Будинок</a> · <a href="#dvir">Подвір'я</a></p><p><a href="#vidhuky">Гості</a> · <a href="#doroha">Дорога</a> · <a href="#bron">Бронювання</a></p></div>
-    <p class="proto">Прототип сайту для садиби Гуцул_чан. Фото й відео від Дмитра та з Google-картки садиби. Нічні ролики першого екрана зроблені з цих фото. Тексти й фото можна замінити на ваші.</p>
+    <p class="proto">Прототип сайту для садиби Гуцул_чан. Фото й відео від Дмитра та з Google-картки садиби. Тексти й фото можна замінити на ваші.</p>
   </div>
 </footer>
 
@@ -906,33 +905,13 @@ footer a:hover{border-color:var(--cream)}
     el.addEventListener('pointerenter', function(){ decode(t); });
   });
 
-  /* 2. Сцена ледь пливе за мишкою */
-  var bg = document.querySelector('.bg'), stage = document.querySelector('.stage');
-  var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
-  function tick(){
-    cx += (tx - cx) * 0.045; cy += (ty - cy) * 0.045;
-    var w = innerWidth, h = stage.offsetHeight;
-    var dx = -cx * w * 0.0156, dy = -cy * h * 0.015;
-    var sc = 1 + 2 * Math.max(Math.abs(dx) / w, Math.abs(dy) / h) + 0.014 * Math.max(0, cy);
-    bg.style.transform = 'translate3d(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-    if (Math.abs(tx - cx) < 0.0004 && Math.abs(ty - cy) < 0.0004){ running = false; return; }
-    requestAnimationFrame(tick);
-  }
-  function wake(){ if (!running && !RM){ running = true; requestAnimationFrame(tick); } }
-  stage.addEventListener('pointermove', function(e){
-    if (e.pointerType === 'touch') return;
-    var r = stage.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1; wake();
-  }, {passive:true});
-  stage.addEventListener('pointerleave', function(){ tx = 0; ty = 0; wake(); });
+  var stage = document.querySelector('.stage');
 
   /* 3. Глави сцени: свій кадр і свій текст */
   var COPY = {
     sadyba: [['Чан на горі ', 'над Раховом'], ['Гуцульська садиба на вулиці Миру, 262. Будинок, чан і подвір’я з видом на хребет,', 'а поруч нікого, тільки гори й тиша.']],
     chan: [['Чавунний чан ', 'з травами'], ['Справжній кований чан у скляній кімнаті з видом на гори. Поруч басейн з холодною водою,', 'а після чану Дмитро заварить чай на травах.']],
-    vyd: [['Гори видно ', 'з кожного вікна'], ['Садиба стоїть на горі над Раховом. Зранку з тераси видно хребет і долину,', 'увечері внизу світяться вогні міста.']],
-    hospodar: [['Зустрічає ', 'трембітою'], ['Дмитро зустрічає гостей піснею на трембіті й розповідає про гуцулів і їхні традиції.', 'Гості пишуть, що старається він як для себе.']],
-    doroha: [['Рахів, вулиця ', 'Миру, 262'], ['Садиба на горі над містом. Напишіть Дмитру, коли будете в дорозі,', 'і він підкаже, куди повернути.']]
+    vyd: [['Гори видно ', 'з кожного вікна'], ['Садиба стоїть на горі над Раховом. Зранку з тераси видно хребет і долину,', 'увечері внизу світяться вогні міста.']]
   };
   var hero = document.querySelector('.hero');
   var rises = [].slice.call(hero.querySelectorAll('.hrise'));
@@ -976,8 +955,36 @@ footer a:hover{border-color:var(--cream)}
       [].forEach.call(document.querySelectorAll('.index a'), function(x){ x.removeAttribute('aria-current'); });
       a.parentNode.classList.add('on'); a.setAttribute('aria-current', 'true');
       decode(a.querySelector('.t'));
-      showChapter(a.getAttribute('href').slice(1).replace('-scene',''));
+      var id = a.getAttribute('href').slice(1).replace('-scene','');
+      var k = ORDER.indexOf(id), box = heroScroll.getBoundingClientRect();
+      var span = heroScroll.offsetHeight - innerHeight;
+      scrollTo({top: scrollY + box.top + span * (k + .5) / ORDER.length, behavior: RM ? 'auto' : 'smooth'});
+      showChapter(id);
     });
+  });
+
+  /* глави міняються самі, поки гортаєш перший екран */
+  var ORDER = ['sadyba', 'chan', 'vyd'];
+  var heroScroll = document.querySelector('.hero-scroll');
+  var railLinks = [].slice.call(document.querySelectorAll('.index a'));
+  var progBar = document.querySelector('.chap-prog i');
+  function onHeroScroll(){
+    var box = heroScroll.getBoundingClientRect(), span = heroScroll.offsetHeight - innerHeight;
+    var p = Math.max(0, Math.min(1, -box.top / span));
+    var k = Math.min(ORDER.length - 1, Math.floor(p * ORDER.length));
+    if (progBar) progBar.style.width = (p * 100).toFixed(1) + '%';
+    if (ORDER[k] !== chapter){
+      railLinks.forEach(function(x, j){ x.parentNode.classList.toggle('on', j === k); if (j === k) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+      decode(railLinks[k].querySelector('.t'));
+      showChapter(ORDER[k]);
+    }
+  }
+  addEventListener('scroll', onHeroScroll, {passive: true});
+  document.querySelector('[data-next-chapter]').addEventListener('click', function(e){
+    var k = ORDER.indexOf(chapter);
+    if (k >= ORDER.length - 1) return;
+    e.preventDefault();
+    railLinks[k + 1].click();
   });
 
   /* 4. Меню на телефоні */
@@ -1220,7 +1227,7 @@ footer a:hover{border-color:var(--cream)}
   /* липка кнопка після першого екрана */
   var sticky = document.getElementById('sticky');
   if ('IntersectionObserver' in window){
-    new IntersectionObserver(function(en){ en.forEach(function(e){ sticky.classList.toggle('show', !e.isIntersecting); }); }, {threshold: 0}).observe(stage);
+    new IntersectionObserver(function(en){ en.forEach(function(e){ sticky.classList.toggle('show', !e.isIntersecting); }); }, {threshold: 0}).observe(heroScroll);
   }
 })();
 </script>
