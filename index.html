@@ -318,8 +318,8 @@ a.ph:hover img,.ph.zoom:hover img{transform:scale(1.03)}
 /* чан: кроки міняють фото */
 .chan-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
 .chan-pic{position:relative;aspect-ratio:4/5}
-.chan-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease, transform 1.6s var(--e-soft)}
-.chan-pic img.on{opacity:1;transform:none}
+.chan-pic img,.chan-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease, transform 1.6s var(--e-soft)}
+.chan-pic .on{opacity:1;transform:none}
 .chan-pic .tag{position:absolute;left:16px;bottom:16px;z-index:2;padding:10px 14px;background:rgba(4,7,13,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   font-family:'Tektur H',sans-serif;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 .steps{list-style:none;margin:8px 0 28px;padding:0;border-top:1px solid var(--line)}
@@ -358,6 +358,7 @@ a.ph:hover img,.ph.zoom:hover img{transform:scale(1.03)}
 .ycard b{display:block;color:#fff;font-size:18px;margin-bottom:6px}
 .ycard p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
 .ycard:hover .ph img{transform:scale(1.03)}
+.ycard .ph video,.views video{display:block;width:100%;height:100%;object-fit:cover}
 
 /* вид: день і ніч на одному кадрі */
 .vyd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -371,6 +372,8 @@ a.ph:hover img,.ph.zoom:hover img{transform:scale(1.03)}
 .dn .lab{position:absolute;top:16px;padding:8px 12px;background:rgba(4,7,13,.7);font-family:'Tektur H',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .dn .lab.l{left:16px}.dn .lab.r{right:16px}
 .views{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.views .dron{grid-column:1/-1;aspect-ratio:16/9;position:relative}
+.views .dron .lab{position:absolute;top:14px;left:14px;padding:7px 11px;background:rgba(4,7,13,.7);font-family:'Tektur H',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .views .ph{aspect-ratio:4/3}
 
 /* господар */
@@ -497,7 +500,7 @@ footer a:hover{border-color:var(--cream)}
   .facts{grid-template-columns:1fr;gap:10px}
   .yard{grid-template-columns:1fr;gap:12px}
   .ycard{display:grid;grid-template-columns:42% 1fr}
-  .ycard .ph,.yard .ycard:last-child .ph{aspect-ratio:auto;min-height:150px}
+  .ycard .ph,.yard .ycard:last-child .ph{aspect-ratio:auto;height:170px;min-height:0}
   .ycard div{padding:16px}
   .yard .ycard:last-child{grid-column:auto}
   .views{grid-template-columns:1fr 1fr}
@@ -520,7 +523,7 @@ footer a:hover{border-color:var(--cream)}
 
 <header class="stage" id="top">
   <div class="bg" role="img" aria-label="Будинок садиби Гуцул_чан уночі зі світлими вікнами, позаду гори й туман над Раховом">
-    <video class="on" data-chapter="sadyba" src="media/sadyba.mp4" poster="media/nich-dim.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <video class="on" data-chapter="sadyba" src="media/sadyba.mp4" poster="media/poster-sadyba.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <video data-chapter="chan" data-src="media/chan.mp4" poster="media/nich-chan.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
     <video data-chapter="vyd" data-src="media/vyd.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
     <video data-chapter="hospodar" data-src="media/hospodar.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -579,7 +582,7 @@ footer a:hover{border-color:var(--cream)}
       </a>
     </div>
 
-    <div class="vidnote">Нічні кадри зроблені з ваших фото для прототипу. У робочій версії тут будуть ваші фото й відео.</div>
+    <div class="vidnote">Нічні ролики зроблені з ваших фото для прототипу. У робочій версії тут можуть бути ваші власні відео.</div>
 
     <div class="dock">
       <span class="rule"></span><span class="div div-l"></span><span class="div div-r"></span>
@@ -622,10 +625,10 @@ footer a:hover{border-color:var(--cream)}
 <section class="sec" id="chan">
   <div class="wrap chan-grid">
     <div class="chan-pic edge cut" aria-live="polite">
-      <img class="on" src="media/chan-kimnata.webp" alt="Чавунний чан і басейн з холодною водою в скляній кімнаті з видом на гори" width="1600" height="1200" loading="lazy">
-      <img src="media/chan-zverhu.webp" alt="Чан з травами біля великих вікон, над ним старий ліхтар" width="900" height="1200" loading="lazy">
-      <img src="media/chan-basein.webp" alt="Басейн з холодною водою поруч із чаном" width="1600" height="1200" loading="lazy">
-      <img src="media/chan-vikno.webp" alt="Вода в чані, за вікном зелені гори" width="675" height="1200" loading="lazy">
+      <video class="on lv" data-src="media/d-stezhka.mp4" poster="media/d-stezhka.webp" muted loop playsinline preload="none" aria-label="Кам'яна стежка через подвір'я садиби з видом на гори і Рахів"></video>
+      <video class="lv" data-src="media/d-chan.mp4" poster="media/d-chan.webp" muted loop playsinline preload="none" aria-label="Чавунний чан у скляній кімнаті, на дні гладкі камені"></video>
+      <video class="lv" data-src="media/d-basein.mp4" poster="media/d-basein.webp" muted loop playsinline preload="none" aria-label="Басейн з холодною водою поруч із чаном"></video>
+      <img src="media/chan-zverhu.webp" alt="Чан біля великих вікон, над ним старий ліхтар" width="900" height="1200" loading="lazy">
       <span class="tag" id="chanTag">01 · Зустріч</span>
     </div>
     <div>
@@ -633,8 +636,8 @@ footer a:hover{border-color:var(--cream)}
       <h2>Як проходить вечір у чані</h2>
       <p class="lead">Чан у Гуцул_чан чавунний, кований і стоїть у скляній кімнаті з видом на гори. Воду грають із травами, поруч басейн з холодною водою. Гості радять закладати на чан дві години.</p>
       <ol class="steps" id="steps">
-        <li class="on"><button type="button" data-i="0" aria-expanded="true"><span class="n">01</span><b>Зустріч</b><span class="d">Дмитро зустрічає, показує, де що, і розповідає, як усе влаштовано.</span></button></li>
-        <li><button type="button" data-i="1" aria-expanded="false"><span class="n">02</span><b>Чан із травами</b><span class="d">Гаряча вода, запах трав, а у вікні гори. Гості пишуть, що трави в чані запашні.</span></button></li>
+        <li class="on"><button type="button" data-i="0" aria-expanded="true"><span class="n">01</span><b>Зустріч</b><span class="d">Від воріт кам'яною стежкою через подвір'я. Дмитро зустрічає й показує, де що.</span></button></li>
+        <li><button type="button" data-i="1" aria-expanded="false"><span class="n">02</span><b>Чан із травами</b><span class="d">Чавунний кований чан у скляній кімнаті, на дні гладкі камені, а у вікні ліс. Гості пишуть, що трави в чані запашні.</span></button></li>
         <li><button type="button" data-i="2" aria-expanded="false"><span class="n">03</span><b>Басейн з холодною водою</b><span class="d">Стоїть поруч, у тій самій кімнаті: остудитися між заходами і знову в чан.</span></button></li>
         <li><button type="button" data-i="3" aria-expanded="false"><span class="n">04</span><b>Чай на травах</b><span class="d">Після чану Дмитро заварює трав'яний чай. Його п'ють, дивлячись на гори.</span></button></li>
       </ol>
@@ -681,10 +684,10 @@ footer a:hover{border-color:var(--cream)}
     <p class="lead">Садиба стоїть на горі, і подвір'я велике: є де погойдатися дітям, посмажити м'ясо і пройтися мостом над схилом.</p>
     <div class="yard">
       <div class="ycard cut"><div class="ph"><img src="media/mist.webp" alt="Дерев'яний підвісний міст над схилом із видом на Рахів" width="720" height="405" loading="lazy"></div><div><b>Підвісний міст</b><p>Над схилом, з видом на долину.</p></div></div>
-      <div class="ycard cut"><div class="ph"><img src="media/terasa.webp" alt="Дерев'яна тераса під навісом зі столом і лавами" width="1600" height="967" loading="lazy"></div><div><b>Тераса</b><p>Під навісом, з видом на гору.</p></div></div>
+      <div class="ycard cut"><div class="ph"><video class="lv" data-src="media/d-terasa.mp4" poster="media/d-terasa.webp" muted loop playsinline preload="none" aria-label="Дерев'яна тераса під навісом зі столами і лавами, за нею гори"></video></div><div><b>Тераса</b><p>Столи й лави під навісом, а за поручнями гори.</p></div></div>
       <div class="ycard cut"><div class="ph"><img src="media/strumok.webp" alt="Струмок на схилі біля садиби" width="900" height="1200" loading="lazy"></div><div><b>Струмок</b><p>Його шум чути з вікна.</p></div></div>
-      <div class="ycard cut"><div class="ph"><img src="media/dim-taras.webp" alt="Будинок садиби з терасою, поруч зелене подвір'я" width="720" height="720" loading="lazy"></div><div><b>Гойдалки й барбекю</b><p>Подвір'я для малечі й місце для мангала.</p></div></div>
-      <div class="ycard cut"><div class="ph"><img src="media/khatynka.webp" alt="Дерев'яний будиночок з чаном серед осіннього лісу" width="1400" height="1394" loading="lazy"></div><div><b>Будиночок з чаном</b><p>Окремо від дому, серед дерев.</p></div></div>
+      <div class="ycard cut"><div class="ph"><video class="lv" data-src="media/d-hoidalka.mp4" poster="media/d-hoidalka.webp" muted loop playsinline preload="none" aria-label="Дерев'яна гойдалка під дашком на подвір'ї"></video></div><div><b>Гойдалка й барбекю</b><p>Гойдалка під дашком для малечі й місце для мангала.</p></div></div>
+      <div class="ycard cut"><div class="ph"><img src="media/d-budynochok-chan.webp" alt="Будиночок з чаном і терасою на краю лісу, восени" width="1400" height="1050" loading="lazy"></div><div><b>Будиночок з чаном</b><p>Окремо від дому, на краю лісу.</p></div></div>
     </div>
   </div>
 </section>
@@ -702,8 +705,9 @@ footer a:hover{border-color:var(--cream)}
       <h2>Гори видно з кожного вікна</h2>
       <p class="lead">Зранку з тераси видно хребет і долину Тиси, увечері внизу світиться Рахів. Потягніть повзунок: так садиба виглядає вдень і вночі.</p>
       <div class="views">
+        <div class="ph edge cut dron"><video class="lv" data-src="media/d-dron.mp4" poster="media/d-dron.webp" muted loop playsinline preload="none" aria-label="Політ дрона над Раховом і долиною Тиси восени"></video><span class="lab">Над Раховом</span></div>
+        <div class="ph zoom edge cut"><img src="media/d-vyd-osin.webp" alt="Осінні гори й долина Тиси з подвір'я садиби" width="1050" height="1400" loading="lazy"></div>
         <div class="ph zoom edge cut"><img src="media/vyd-tysa.webp" alt="Долина Тиси і Рахів із садиби" width="1600" height="1200" loading="lazy"></div>
-        <div class="ph zoom edge cut"><img src="media/vyd-tuman.webp" alt="Туман над горами зранку" width="1600" height="1200" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -719,7 +723,7 @@ footer a:hover{border-color:var(--cream)}
       <p class="who">Vladyslav, гість</p>
       <p class="trem"><svg viewBox="0 0 120 20" aria-hidden="true"><path d="M2 10 H96 L118 3 V17 L96 10"/><path d="M14 6 V14 M30 6 V14 M46 6 V14"/></svg>Гості окремо пишуть, як Дмитро зустрічає їх трембітою</p>
     </div>
-    <div class="ph edge cut"><img src="media/dim-dym.webp" alt="Будиночок садиби на зеленому схилі, з димаря йде дим" width="900" height="1200" loading="lazy"></div>
+    <div class="ph edge cut"><img src="media/d-stezhka-budynky.webp" alt="Кам'яна стежка між будиночками садиби, осіннє листя" width="1050" height="1400" loading="lazy"></div>
   </div>
 </section>
 
@@ -845,7 +849,7 @@ footer a:hover{border-color:var(--cream)}
     <div><b>Гуцул_чан</b><p>Садиба з чаном на горі над Раховом.</p><p>Рахів, вулиця Миру, 262, Закарпатська область</p></div>
     <div><b>Зв'язок</b><p><a href="tel:+380974529493">+380 97 452 94 93</a></p><p><a href="viber://chat?number=%2B380974529493" data-viber>Viber</a></p><p><a href="https://www.instagram.com/hutsul_chan/" target="_blank" rel="noopener noreferrer">Instagram @hutsul_chan</a></p></div>
     <div><b>Розділи</b><p><a href="#chan">Чан</a> · <a href="#dim">Будинок</a> · <a href="#dvir">Подвір'я</a></p><p><a href="#vidhuky">Гості</a> · <a href="#doroha">Дорога</a> · <a href="#bron">Бронювання</a></p></div>
-    <p class="proto">Прототип сайту для садиби Гуцул_чан. Фото взяті з Google-картки садиби, нічні кадри першого екрана зроблені з цих фото. Тексти й фото можна замінити на ваші.</p>
+    <p class="proto">Прототип сайту для садиби Гуцул_чан. Фото й відео від Дмитра та з Google-картки садиби. Нічні ролики першого екрана зроблені з цих фото. Тексти й фото можна замінити на ваші.</p>
   </div>
 </footer>
 
@@ -1003,15 +1007,33 @@ footer a:hover{border-color:var(--cream)}
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(boot); else addEventListener('load', boot);
   var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(reserve, 160); });
 
+  /* 5a. Відео Дмитра: вантажаться й грають, лише коли на екрані */
+  function playV(v){
+    if (!v.getAttribute('src')){ v.src = v.dataset.src; v.load(); }
+    if (RM) return;
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
+  var lvs = [].slice.call(document.querySelectorAll('video.lv'));
+  if ('IntersectionObserver' in window){
+    var lio = new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        var v = e.target;
+        if (v.closest('.chan-pic') && !v.classList.contains('on')) return;
+        if (e.isIntersecting) playV(v); else v.pause();
+      });
+    }, {rootMargin: '200px 0px', threshold: .15});
+    lvs.forEach(function(v){ lio.observe(v); });
+  } else lvs.forEach(playV);
+
   /* 5. Чан: кроки міняють фото */
   var steps = [].slice.call(document.querySelectorAll('#steps li'));
-  var chanImgs = [].slice.call(document.querySelectorAll('.chan-pic img'));
+  var chanImgs = [].slice.call(document.querySelectorAll('.chan-pic img, .chan-pic video'));
   var chanTag = document.getElementById('chanTag');
   var stepIdx = 0, stepTimer = 0, userTook = false;
   function setStep(i){
     stepIdx = i;
     steps.forEach(function(li, k){ li.classList.toggle('on', k === i); li.querySelector('button').setAttribute('aria-expanded', String(k === i)); });
-    chanImgs.forEach(function(im, k){ im.classList.toggle('on', k === i); });
+    chanImgs.forEach(function(im, k){ im.classList.toggle('on', k === i); if (im.tagName === 'VIDEO'){ if (k === i) playV(im); else im.pause(); } });
     chanTag.textContent = '0' + (i + 1) + ' · ' + steps[i].querySelector('b').textContent;
   }
   steps.forEach(function(li, i){ li.querySelector('button').addEventListener('click', function(){ userTook = true; clearInterval(stepTimer); setStep(i); }); });
